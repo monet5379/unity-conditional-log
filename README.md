@@ -2,7 +2,7 @@
 
 에디터 전용 Unity **개발 로그** 패키지이다. `GameLog`로 레벨·태그 필터링된 콘솔 출력을 쓰고, 플레이어 빌드에서는 `[Conditional("UNITY_EDITOR")]`로 호출과 인자 평가를 제거한다.
 
-**구조·필터·Settings·persist** 상세는 [Architecture](docs/architecture/README.md)가 정본이다. 아래 **불변조건**만 README 계약이다. 짧은 단계별 소개는 [Overview](docs/Overview_ConditionalLog.md)를 본다.
+아래 **불변조건**이 이 패키지의 계약이다.
 
 ## 요구 사항
 
@@ -45,7 +45,12 @@ https://github.com/monet5379/unity-conditional-log.git?path=/Packages/com.monet5
 - 핫 패스에 `$""` + `GameLog.*`를 두지 않는다.
 - `GameLog.*` 메시지에 포맷·`<color>` 등 **변환**이 필요하면 그 식은 `GameLog.*(` **인자 안**에만 둔다. 변환 결과를 지역 변수에 담아 호출하지 않는다.
 
-persist 키·출력 포맷·UI 문자열: [Architecture_ConditionalLog](docs/architecture/Architecture_ConditionalLog.md).
+## 동작
+
+- **출력:** 태그가 있으면 `[{Name}] message`, 없으면 `[{레벨}] message`. Info 외 레벨은 `<color>`로 감싸고, 모두 `Debug.Log`로 출력한다 (Warning/Error 스택과 섞이지 않게 `LogWarning` · `LogError`를 쓰지 않는다).
+- **설정 저장 (`EditorPrefs`):** 레벨은 `ConditionalLog.Level.<LogLevel>` bool(기본 on), 태그는 **비활성 태그 이름만** `ConditionalLog.Tag.Disabled`에 CSV로 저장한다. 그래서 카탈로그에 태그를 추가하면 domain reload 뒤 Settings에 켜진 상태로 나타난다.
+- **적용 시점:** Edit · Play 진입마다 prefs를 다시 읽고, `TypeCache`로 `[LogTagCatalog]` 클래스의 태그를 수집한다.
+- **테스트 태그:** manifest `testables`에 이 패키지를 넣으면 Edit Mode 테스트용 `Test` 태그가 Settings에 함께 보인다. 게임 태그가 아니므로 끄거나 무시한다.
 
 ## 한계
 
@@ -91,10 +96,7 @@ GameLog.Info(text);                           // NG — 필요한 변환 없이 
 
 | 문서 | 내용 |
 | --- | --- |
-| [Overview](docs/Overview_ConditionalLog.md) | 단계별 소개 (영상·온보딩용 톤) |
-| [Architecture](docs/architecture/README.md) | 허브 · [Architecture_ConditionalLog](docs/architecture/Architecture_ConditionalLog.md) |
 | [overview.ko.mmd](docs/diagrams/overview.ko.mmd) · [overview.mmd](docs/diagrams/overview.mmd) | 개요 (Mermaid · PNG `docs/images/overview*.png`) |
-| [Conditional 로그와 빌드 비용](https://monet5379.github.io/notes/conditional-log-build-cost/) | 배경 메모 |
 
 ## 라이선스
 
@@ -102,4 +104,4 @@ GameLog.Info(text);                           // NG — 필요한 변환 없이 
 
 ---
 
-README 본문은 AI-assisted로 작성·갱신했다. README와 코드·Architecture가 충돌하면 **코드**가 이긴다.
+README 본문은 AI-assisted로 작성·갱신했다. README와 코드가 충돌하면 **코드**가 이긴다.

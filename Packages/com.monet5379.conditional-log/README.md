@@ -72,7 +72,7 @@ Test Runner에 테스트가 보이지 않으면 프로젝트 `Packages/manifest.
 
 ## 레포 문서
 
-불변조건·Architecture는 [GitHub 레포 README](https://github.com/monet5379/unity-conditional-log) 및 `docs/` 를 참고한다.
+불변조건과 동작은 [GitHub 레포 README](https://github.com/monet5379/unity-conditional-log)를 참고한다.
 
 ## License
 
